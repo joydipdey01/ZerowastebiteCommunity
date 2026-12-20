@@ -132,9 +132,9 @@ html.vt *{transition:none!important}
 .iconbtn:hover{background:var(--raised)}.iconbtn svg{width:20px;height:20px}
 .dot{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:99px;background:var(--danger);color:#fff;font-size:.7rem;display:grid;place-items:center;padding:0 4px;animation:dotpop .45s cubic-bezier(.3,1.7,.5,1)}
 @keyframes dotpop{from{transform:scale(0)}}
-.iconbtn.ring svg{animation:bell 1.3s ease-in-out;transform-origin:50% 10%}
+.iconbtn.bellring svg{animation:bell 1.3s ease-in-out;transform-origin:50% 10%}
 @keyframes bell{10%{rotate:16deg}25%{rotate:-14deg}40%{rotate:10deg}55%{rotate:-8deg}70%{rotate:4deg}100%{rotate:0deg}}
-.iconbtn.ring{animation:bellping 1.3s ease-out}
+.iconbtn.bellring{animation:bellping 1.3s ease-out}
 @keyframes bellping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--primary) 45%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 
 main{max-width:1180px;margin:auto;padding:1.5rem 1.2rem 3.2rem}
