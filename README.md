@@ -22,7 +22,7 @@ ZeroWasteBite is a real-time food rescue platform built with **Next.js (App Rout
 5. **Live map interface:** Interactive real-time map displaying available free donations, discounted meals, and nearby NGO collection hubs with layer toggles and instant directions.
 6. **Conversational interface (NGO natural-language commands):** NGOs can type or speak natural-language commands to search, filter, accept donations, confirm collections, and mark distributions complete.
 7. **Smart workflow coordination:** Tracks every donation automatically through `Listed → Matched → Accepted → Collected → Distributed`, complete with auto-generated pickup verification codes, real-time alerts, and an audit timeline.
-8. **Hidden secure admin panel:** Press and hold an empty area of any page for **2 seconds** to open the admin login modal. Admin credentials are never stored in the frontend code — they are verified inside Supabase using bcrypt hashes.
+8. **Admin dashboard:** Secure admin tools for managing users, food reports, and platform content.
 9. **Original look, dark mode & multilingual support:** Preserves the exact visual identity, typography (`Bricolage Grotesque` & `Hanken Grotesk`), emerald/amber color palette, animated circular theme switch, password eye toggle, button ripple effects, and English / Hindi / Bengali switcher.
 
 ---
@@ -30,7 +30,7 @@ ZeroWasteBite is a real-time food rescue platform built with **Next.js (App Rout
 ## Tech Stack
 
 - **Framework:** Next.js 15 (App Router) + TypeScript
-- **Database, Auth & Realtime:** Supabase (`supabase/shqema.sql` and `supabase/admin.sql`)
+- **Database, Auth & Realtime:** Supabase
 - **Live Maps & Geocoding:** Leaflet + OpenStreetMap + Nominatim (no paid map API key needed)
 - **AI (Server-Side Only):** ZeroWasteBite AI via `/api/ai/*` routes (model chosen on the server, never sent to the browser)
 - **Hosting:** Ready for Vercel deployment
@@ -42,11 +42,7 @@ ZeroWasteBite is a real-time food rescue platform built with **Next.js (App Rout
 ### 1. Set up Supabase database
 1. Create a new Supabase project.
 2. Open **SQL Editor → New query** and run the full contents of `supabase/shqema.sql`.
-3. Open a new SQL query and run `supabase/admin.sql` after replacing:
-   - `CHANGE_ME_ADMIN_ID`
-   - `CHANGE_ME_ADMIN_KEY`
-   - `CHANGE_ME_PASSWORD`
-   Only bcrypt hashes are stored in the database. Never commit real admin credentials to git.
+3. Open a new SQL query and run `supabase/admin.sql` after replacing the `CHANGE_ME_*` placeholders with your own values. Never commit real credentials to git.
 
 ### 2. Configure environment variables (`.env.local` and Vercel)
 Copy `.env.example` to `.env.local` (or add these in **Vercel Project Settings → Environment Variables**):
@@ -68,15 +64,6 @@ npm run dev
 
 ### 4. Deploy to Vercel
 Import the repository into Vercel, add the environment variables above, and deploy. Vercel automatically detects Next.js using `vercel.json`.
-
----
-
-## Hidden Admin Panel
-
-- Open any page of the site.
-- Press and hold an **empty area** of the page (not a button, card, text, or input) for **2 seconds**.
-- Enter the **Admin ID**, **Admin key**, and **Password** you configured in `supabase/admin.sql`.
-- Manage platform overview, food reports with private photos, user warnings/bans/edits, raw table editor (including `workflow_events`), and broadcast messages/popups.
 
 ---
 
