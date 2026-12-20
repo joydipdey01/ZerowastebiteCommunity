@@ -75,7 +75,7 @@ export function getPrivacyPolicy(): LegalDoc {
       {
         heading: '9. Security',
         paragraphs: [
-          'Data is encrypted in transit, passwords are hashed, admin credentials are stored only as bcrypt hashes in the database, API keys remain server-side in environment variables, and Row Level Security ensures users only access authorized data.'
+          'Data is encrypted in transit, passwords are hashed, API keys remain server-side in environment variables, and Row Level Security ensures users only access authorized data.'
         ]
       },
       {
