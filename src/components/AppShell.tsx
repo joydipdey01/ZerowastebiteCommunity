@@ -105,7 +105,7 @@ export function AppShell({
           </nav>
           <div className="tools">
             <a
-              className={`iconbtn${ringing ? ' ring' : ''}`}
+              className={`iconbtn${ringing ? ' bellring' : ''}`}
               href="#/alerts"
               aria-label="Alerts"
               onClick={(e) => {
