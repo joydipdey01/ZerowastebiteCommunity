@@ -68,9 +68,8 @@ function isEmptyTarget(el: EventTarget | null): boolean {
 }
 
 /**
- * Hidden admin panel.
- * Press and hold an empty area of any page for 2 seconds to open the login modal.
- * Admin ID, key and password are NEVER stored in the website code — they are verified inside Supabase via bcrypt (see supabase/admin.sql).
+ * Admin panel.
+ * Admin credentials are NEVER stored in the website code — they are verified server-side in Supabase (see supabase/admin.sql).
  */
 export function AdminPanel() {
   const { sb } = useAuth();
@@ -376,7 +375,6 @@ export function AdminPanel() {
         >
           <div className="modal" role="dialog" aria-modal="true" data-no-translate>
             <h2>Admin access</h2>
-            <p className="hint">Credentials are verified securely in Supabase using bcrypt hashes.</p>
             <form onSubmit={handleLogin} autoComplete="off" style={{ marginTop: '1rem' }}>
               <div className="field">
                 <label htmlFor="adm-id">Admin ID</label>
